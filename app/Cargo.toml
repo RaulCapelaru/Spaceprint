@@ -1,0 +1,18 @@
+[package]
+name = "spaceprint"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+spaceprint-core = { path = "../core" }
+eframe = "0.29"
+rfd = "0.15"
+trash = "5"
+fs2 = "0.4"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.52"
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"

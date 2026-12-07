@@ -5,6 +5,7 @@
 
 [![CI](https://github.com/RaulCapelaru/Spaceprint/actions/workflows/ci.yml/badge.svg)](https://github.com/RaulCapelaru/Spaceprint/actions)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Built with Claude](https://img.shields.io/badge/Built%20with-Claude-D97757?logo=anthropic&logoColor=white)](https://claude.ai)
 [![Support on Ko-fi](https://img.shields.io/badge/Support%20on-Ko--fi-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/gatitusor)
 
 A free, open-source **disk analyzer** (TreeSize-style) and **program uninstaller** (Revo-style) for Windows, written in Rust. It shows the *real* footprint of every program, not just the size Windows reports. English and Romanian interface, Nord theme.
@@ -52,6 +53,9 @@ Spaceprint is free and open source. If it saved you some disk space (or time), y
 - Nothing is deleted permanently: files and folders go to the Recycle Bin, registry keys are exported to `%APPDATA%\Spaceprint\backups\*.reg` first.
 - A system restore point can be created before each uninstall.
 - Simulation mode previews everything without changing anything.
+
+## Built with Claude
+Spaceprint was designed and written by Raul Capelaru together with [Claude](https://claude.ai) (Anthropic) as an AI pair programmer.
 
 ## Contributing
 See [CONTRIBUTING.md](CONTRIBUTING.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md).

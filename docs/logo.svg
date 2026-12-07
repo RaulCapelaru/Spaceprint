@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B4252"/><stop offset="1" stop-color="#242933"/></linearGradient><linearGradient id="fr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FBCBB"/><stop offset="1" stop-color="#5E81AC"/></linearGradient><radialGradient id="glow" cx="0.5" cy="0.45" r="0.6"><stop offset="0" stop-color="#88C0D0" stop-opacity="0.22"/><stop offset="1" stop-color="#88C0D0" stop-opacity="0"/></radialGradient></defs>
+<rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bg)"/>
+<rect x="16" y="16" width="480" height="480" rx="112" fill="url(#glow)"/>
+<rect x="17" y="17" width="478" height="478" rx="111" fill="none" stroke="#4C566A" stroke-width="2"/>
+<path d="M279.00 222.16 A46 46 0 1 1 233.00 222.16" fill="none" stroke="url(#fr)" stroke-width="20" stroke-linecap="round" />
+<path d="M336.81 291.41 A86 86 0 1 1 305.33 191.55" fill="none" stroke="url(#fr)" stroke-width="20" stroke-linecap="round" />
+<path d="M212.91 143.60 A126 126 0 1 1 131.91 240.12" fill="none" stroke="url(#fr)" stroke-width="20" stroke-linecap="round" />
+<path d="M339.00 405.76 A166 166 0 1 1 411.99 205.22" fill="none" stroke="url(#fr)" stroke-width="20" stroke-linecap="round" />
+<path d="M449.58 191.54 A206 206 0 1 1 159.29 80.11" fill="none" stroke="url(#fr)" stroke-width="20" stroke-linecap="round" />
+<path d="M245.02 387.52 A126 126 0 0 1 131.91 240.12" fill="none" stroke="#EBCB8B" stroke-width="20" stroke-linecap="round" />
+<circle cx="256" cy="262" r="16" fill="#ECEFF4"/>
+</svg>

@@ -5,6 +5,7 @@
 
 [![CI](https://github.com/RaulCapelaru/Spaceprint/actions/workflows/ci.yml/badge.svg)](https://github.com/RaulCapelaru/Spaceprint/actions)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Downloads](https://img.shields.io/github/downloads/RaulCapelaru/Spaceprint/total?label=downloads&color=2ea44f)](https://github.com/RaulCapelaru/Spaceprint/releases)
 [![Built with Claude](https://img.shields.io/badge/Built%20with-Claude-D97757?logo=anthropic&logoColor=white)](https://claude.ai)
 [![Support on Ko-fi](https://img.shields.io/badge/Support%20on-Ko--fi-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/gatitusor)
 

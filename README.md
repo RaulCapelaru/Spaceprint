@@ -7,7 +7,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Downloads](https://img.shields.io/github/downloads/RaulCapelaru/Spaceprint/total?label=downloads&color=2ea44f)](https://github.com/RaulCapelaru/Spaceprint/releases)
 [![Built with Claude](https://img.shields.io/badge/Built%20with-Claude-D97757?logo=anthropic&logoColor=white)](https://claude.ai)
-[![Support on Ko-fi](https://img.shields.io/badge/Support%20on-Ko--fi-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/gatitusor)
+[![Support on Ko-fi](https://img.shields.io/badge/Support%20on-Ko--fi-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/raulcapelaru)
 
 A free, open-source **disk analyzer** (TreeSize-style) and **program uninstaller** (Revo-style) for Windows, written in Rust. It shows the *real* footprint of every program, not just the size Windows reports. English and Romanian interface, Nord theme.
 
@@ -35,6 +35,12 @@ Side panel: largest files, file types. Right-click: show in Explorer, copy path,
 - "What is this?": well-known Windows and developer folders (WinSxS, Temp, node_modules, pagefile.sys, ...) get a safety tag (Safe to clean / Be careful / Keep) and a short explanation
 - Simulation mode: marks what would be deleted and shows how much space it would free, without touching anything
 
+## Windows apps (Windows)
+- Lists the apps that ship with Windows or your PC maker (Clipchamp, News, Xbox, Teams, Spotify, ...) with a risk tag: Safe to remove / Be careful / Protected
+- Removes them for all users and from the Windows image; optionally marks them as deprovisioned so Windows does not reinstall them
+- Protected components (Store, Security, Start, runtimes) are hidden and cannot be removed; Edge and WebView2 are never uninstalled
+- Optional restore point and simulation mode; needs administrator rights
+
 ## Programs (Windows)
 - Lists installed programs with their REAL footprint = install folder + data left in AppData/ProgramData/LocalLow
 - Uninstall: optional restore point -> program's own uninstaller -> scan for leftovers (files, folders, registry)
@@ -46,12 +52,12 @@ Side panel: largest files, file types. Right-click: show in Explorer, copy path,
 ## Support the project
 Spaceprint is free and open source. If it saved you some disk space (or time), you can support its development:
 
-[![Support on Ko-fi](https://img.shields.io/badge/Support%20on-Ko--fi-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/gatitusor)
+[![Support on Ko-fi](https://img.shields.io/badge/Support%20on-Ko--fi-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/raulcapelaru)
 
-<https://ko-fi.com/gatitusor> (card or PayPal, no account needed) — also available in the app via **♥ Support Spaceprint** in the sidebar.
+<https://ko-fi.com/raulcapelaru> (card or PayPal, no account needed) — also available in the app via **♥ Support Spaceprint** in the sidebar.
 
 ## Safety
-- Nothing is deleted permanently: files and folders go to the Recycle Bin, registry keys are exported to `%APPDATA%\Spaceprint\backups\*.reg` first.
+- Files and folders go to the Recycle Bin (only if Windows refuses it, e.g. for protected `LocalLow` folders, they are deleted permanently and the result says so); registry keys are exported to `%APPDATA%\Spaceprint\backups\*.reg` first.
 - A system restore point can be created before each uninstall.
 - Simulation mode previews everything without changing anything.
 

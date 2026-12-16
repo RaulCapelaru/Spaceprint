@@ -3050,7 +3050,7 @@ dependencies = [
 
 [[package]]
 name = "spaceprint"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "chrono",
  "eframe",
@@ -3064,7 +3064,7 @@ dependencies = [
 
 [[package]]
 name = "spaceprint-core"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "rayon",
 ]

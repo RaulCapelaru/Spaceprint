@@ -3,6 +3,18 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.2.0] - 2026-12-16
+
+### Added
+- Windows apps view: lists apps that ship with Windows or the PC maker (Appx/MSIX), removes them for all users and from the Windows image, and can mark them as deprovisioned so Windows does not reinstall them. Protected components (Store, Security, Start, runtimes) are hidden and cannot be removed. Restore point and simulation mode included.
+- Microsoft Edge and WebView2 are marked as Windows components: uninstalling them is disabled.
+
+### Changed
+- Support link now points to https://ko-fi.com/raulcapelaru.
+
+### Fixed
+- Leftover folders that the Recycle Bin refuses (for example `AppData\LocalLow\...`) are now deleted permanently as a fallback, and the result says so.
+
 ## [0.1.0] - 2026-12-07
 
 First public release.

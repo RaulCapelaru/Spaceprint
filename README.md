@@ -13,7 +13,8 @@ A free, open-source **disk analyzer** (TreeSize-style) and **program uninstaller
 
 ![Disk analyzer](docs/screenshots/disk.png)
 ![Programs](docs/screenshots/programs.png)
-<sub>Screenshots use demo data.</sub>
+![Windows apps](docs/screenshots/apps.png)
+<sub>Screenshots taken on a Windows 11 virtual machine.</sub>
 
 ## Download
 Get the latest `Spaceprint-…-windows-x64.zip` from the [Releases](https://github.com/RaulCapelaru/Spaceprint/releases) page, unzip it and run `Spaceprint.exe`. No installer and no Visual C++ Redistributable needed. Spaceprint works offline and never uploads anything.

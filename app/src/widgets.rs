@@ -4,7 +4,7 @@ use crate::theme::*;
 use eframe::egui::{self, pos2, vec2, Align2, Color32, FontId, Margin, Painter, Pos2, RichText, Sense, Shape, Stroke};
 
 /// Where the "Support Spaceprint" button points.
-pub const DONATE_URL: &str = "https://ko-fi.com/gatitusor";
+pub const DONATE_URL: &str = "https://ko-fi.com/raulcapelaru";
 
 pub fn open_url(url: &str) {
     #[cfg(windows)]
@@ -135,6 +135,14 @@ pub fn icon_apps(p: &Painter, c: Pos2, color: Color32) {
     }
     p.line_segment([pos2(c.x + 4.5, c.y + 1.5), pos2(c.x + 4.5, c.y + 8.0)], s);
     p.line_segment([pos2(c.x + 1.5, c.y + 4.5), pos2(c.x + 8.0, c.y + 4.5)], s);
+}
+
+/// Four panes, like a window.
+pub fn icon_windows(p: &Painter, c: Pos2, color: Color32) {
+    let s = Stroke::new(1.6_f32, color);
+    for (dx, dy) in [(-4.0_f32, -4.0_f32), (4.0, -4.0), (-4.0, 4.0), (4.0, 4.0)] {
+        p.rect_stroke(egui::Rect::from_center_size(pos2(c.x + dx, c.y + dy), vec2(6.5, 6.5)), 1.0, s);
+    }
 }
 
 pub fn icon_shield(p: &Painter, c: Pos2, color: Color32) {

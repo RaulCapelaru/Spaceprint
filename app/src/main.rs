@@ -1,5 +1,6 @@
 #![cfg_attr(all(not(debug_assertions), windows), windows_subsystem = "windows")]
 
+mod appx;
 mod disk;
 mod i18n;
 mod knowledge;
@@ -20,6 +21,7 @@ use widgets::*;
 enum Mode {
     Disk,
     Programs,
+    Apps,
 }
 
 struct DriveInfo {
@@ -48,6 +50,7 @@ struct App {
     drives_at: Instant,
     disk: disk::DiskView,
     programs: programs::ProgramsView,
+    apps: appx::AppxView,
 }
 
 impl App {
@@ -61,6 +64,7 @@ impl App {
             drives_at: Instant::now(),
             disk: disk::DiskView::new(),
             programs: programs::ProgramsView::new(),
+            apps: appx::AppxView::new(),
         }
     }
 
@@ -100,6 +104,9 @@ impl App {
         }
         if Self::nav_item(ui, self.mode == Mode::Programs, tr(l, "Programs", "Programe"), icon_apps) {
             self.mode = Mode::Programs;
+        }
+        if Self::nav_item(ui, self.mode == Mode::Apps, tr(l, "Windows apps", "Aplicații Windows"), icon_windows) {
+            self.mode = Mode::Apps;
         }
 
         ui.add_space(12.0);
@@ -243,6 +250,7 @@ impl eframe::App for App {
                     match self.mode {
                         Mode::Disk => self.disk.status(ui, l),
                         Mode::Programs => self.programs.status(ui, l),
+                        Mode::Apps => self.apps.status(ui, l),
                     }
                 });
             });
@@ -250,6 +258,7 @@ impl eframe::App for App {
         match self.mode {
             Mode::Disk => self.disk.ui(ctx, l, self.sim),
             Mode::Programs => self.programs.ui(ctx, l, self.elevated, self.sim),
+            Mode::Apps => self.apps.ui(ctx, l, self.elevated, self.sim),
         }
 
         if let Some(nl) = new_lang {
@@ -280,6 +289,9 @@ fn main() -> eframe::Result<()> {
             {
                 if std::env::var("SPACEPRINT_START").as_deref() == Ok("programs") {
                     app.mode = Mode::Programs;
+                }
+                if std::env::var("SPACEPRINT_START").as_deref() == Ok("apps") {
+                    app.mode = Mode::Apps;
                 }
                 if std::env::var("SPACEPRINT_DEMO_SIM").is_ok() {
                     app.sim = true;

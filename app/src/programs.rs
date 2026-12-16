@@ -305,7 +305,15 @@ impl ProgramsView {
         if self.checked.is_empty() {
             return;
         }
-        let mut idx: Vec<usize> = self.checked.iter().copied().filter(|i| *i < self.programs.len()).collect();
+        let mut idx: Vec<usize> = self
+            .checked
+            .iter()
+            .copied()
+            .filter(|i| *i < self.programs.len() && !self.programs[*i].is_system_component())
+            .collect();
+        if idx.is_empty() {
+            return;
+        }
         idx.sort_unstable();
         let total: u64 = idx.iter().filter_map(|&i| self.footprints[i].as_ref()).map(|f| f.total()).sum();
         card_frame(tint(PRIMARY, 90), 14.0, 9.0).show(ui, |ui| {
@@ -411,16 +419,28 @@ impl ProgramsView {
                 ui.with_layout(egui::Layout::bottom_up(egui::Align::Min), |ui| {
                     let w = ui.available_width();
                     let label = if sim { tr(l, "Simulate uninstall…", "Simulează dezinstalarea…") } else { tr(l, "Uninstall…", "Dezinstalează…") };
-                    if danger_btn(ui, label, w, true).clicked() {
+                    let system = prog.is_system_component();
+                    if danger_btn(ui, label, w, !system).clicked() && !system {
                         self.wizard = Wizard::Confirm { progs: vec![prog.clone()], restore: elevated, silent: false };
                     }
-                    if ghost_btn(ui, tr(l, "Scan for leftovers", "Caută resturi"), w, true).clicked() {
+                    if !system && ghost_btn(ui, tr(l, "Scan for leftovers", "Caută resturi"), w, true).clicked() {
                         self.wizard = Self::scan_wizard(vec![prog.clone()], vec![], false);
                     }
                     if let Some(loc) = &prog.install_location {
                         if ghost_btn(ui, tr(l, "Open install folder", "Deschide folderul"), w, true).clicked() {
                             open_in_explorer(loc);
                         }
+                    }
+                    if system {
+                        ui.label(
+                            RichText::new(tr(
+                                l,
+                                "Windows component in use by the system. Uninstalling it can break Windows and apps (Teams, Widgets, Outlook). Not recommended.",
+                                "Componentă Windows folosită de sistem. Dezinstalarea poate strica Windows și aplicații (Teams, Widgets, Outlook). Nu se recomandă.",
+                            ))
+                            .size(11.5)
+                            .color(WARN),
+                        );
                     }
                     ui.label(
                         RichText::new(if sim {
@@ -906,8 +926,8 @@ impl ProgramsView {
                         } else {
                             ui.label(tr(
                                 l,
-                                "Review before deleting. Files go to the Recycle Bin; registry keys are exported to a .reg backup first. 'Likely' items are pre-selected, 'Possible' ones are not.",
-                                "Verifică înainte de ștergere. Fișierele merg în Coșul de reciclare; cheile de registru sunt exportate întâi într-un backup .reg. Elementele „Probabile” sunt bifate, cele „Posibile” nu.",
+                                "Review before deleting. Files go to the Recycle Bin (deleted permanently if Windows refuses it); registry keys are exported to a .reg backup first. 'Likely' items are pre-selected, 'Possible' ones are not.",
+                                "Verifică înainte de ștergere. Fișierele merg în Coșul de reciclare (sau se șterg definitiv dacă Windows îl refuză); cheile de registru sunt exportate întâi într-un backup .reg. Elementele „Probabile” sunt bifate, cele „Posibile” nu.",
                             ));
                             ui.add_space(4.0);
                             ui.horizontal(|ui| {
@@ -980,7 +1000,16 @@ impl ProgramsView {
                             continue;
                         }
                         match un::delete_leftover(&it) {
-                            Ok(()) => ok += 1,
+                            Ok(perm) => {
+                                ok += 1;
+                                if perm {
+                                    log.push(format!(
+                                        "{}: {}",
+                                        tr(l, "Deleted permanently (Recycle Bin not allowed here)", "Șters definitiv (Coșul nu e permis aici)"),
+                                        it.display()
+                                    ));
+                                }
+                            }
                             Err(e) => {
                                 fail += 1;
                                 log.push(format!("{}: {} – {e}", tr(l, "Failed", "Eșuat"), it.display()));

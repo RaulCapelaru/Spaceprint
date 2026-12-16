@@ -33,6 +33,14 @@ pub struct Program {
     pub install_date: String,
 }
 
+impl Program {
+    /// Windows components that are in use by the system and must not be removed (Edge, WebView2).
+    pub fn is_system_component(&self) -> bool {
+        let n = self.name.to_lowercase();
+        n.contains("microsoft edge") || n.contains("webview2")
+    }
+}
+
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
 pub enum Confidence {
     Medium,
@@ -425,10 +433,48 @@ pub fn backup_dir() -> PathBuf {
     base.join("Spaceprint").join("backups")
 }
 
+/// Remove a file/folder even when the Recycle Bin refuses it (protected / low-integrity folders such
+/// as `AppData\LocalLow`): clears read-only flags, then deletes permanently.
+fn force_remove(p: &Path) -> std::io::Result<()> {
+    fn unlock(p: &Path) {
+        if let Ok(m) = fs::symlink_metadata(p) {
+            let mut perm = m.permissions();
+            if perm.readonly() {
+                #[allow(clippy::permissions_set_readonly_false)]
+                perm.set_readonly(false);
+                let _ = fs::set_permissions(p, perm);
+            }
+            if m.is_dir() {
+                if let Ok(rd) = fs::read_dir(p) {
+                    for e in rd.flatten() {
+                        unlock(&e.path());
+                    }
+                }
+            }
+        }
+    }
+    unlock(p);
+    match fs::symlink_metadata(p) {
+        Ok(m) if m.is_dir() => fs::remove_dir_all(p),
+        Ok(_) => fs::remove_file(p),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(()),
+        Err(e) => Err(e),
+    }
+}
+
 /// Move a folder/file to the Recycle Bin, or back up (.reg) and delete a registry key.
-pub fn delete_leftover(l: &Leftover) -> Result<(), String> {
+/// Returns `Ok(true)` when the item had to be deleted permanently because the Recycle Bin failed.
+pub fn delete_leftover(l: &Leftover) -> Result<bool, String> {
     match &l.target {
-        Target::Path(p) => trash::delete(p).map_err(|e| e.to_string()),
+        Target::Path(p) => match trash::delete(p) {
+            Ok(()) => Ok(false),
+            Err(e) => {
+                if !is_safe_dir(p) {
+                    return Err(e.to_string());
+                }
+                force_remove(p).map(|_| true).map_err(|e2| format!("{e2} ({e})"))
+            }
+        },
         Target::Reg { root, key } => {
             let dir = backup_dir();
             let _ = fs::create_dir_all(&dir);
@@ -436,7 +482,7 @@ pub fn delete_leftover(l: &Leftover) -> Result<(), String> {
             let safe: String = key.chars().map(|c| if c.is_alphanumeric() { c } else { '_' }).collect();
             let file = dir.join(format!("{stamp}_{safe}.reg"));
             reg::export(*root, key, &file)?;
-            reg::delete(*root, key).map_err(|e| e.to_string())
+            reg::delete(*root, key).map(|_| false).map_err(|e| e.to_string())
         }
     }
 }

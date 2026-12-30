@@ -18,9 +18,13 @@ A free, open-source **disk analyzer** (TreeSize-style) and **program uninstaller
 
 ## Video tutorial
 
-[![Spaceprint video tutorial](https://img.youtube.com/vi/SSBO9nR4LEw/hqdefault.jpg)](https://www.youtube.com/watch?v=SSBO9nR4LEw)
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=SSBO9nR4LEw">
+    <img src="https://img.youtube.com/vi/SSBO9nR4LEw/maxresdefault.jpg" alt="Spaceprint video tutorial" width="100%">
+  </a>
+</p>
 
-[Watch the tutorial on YouTube](https://www.youtube.com/watch?v=SSBO9nR4LEw) (in Romanian).
+<p align="center"><a href="https://www.youtube.com/watch?v=SSBO9nR4LEw">Watch the tutorial on YouTube</a> (in Romanian)</p>
 
 ## Download
 Get the latest `Spaceprint-…-windows-x64.zip` from the [Releases](https://github.com/RaulCapelaru/Spaceprint/releases) page, unzip it and run `Spaceprint.exe`. No installer and no Visual C++ Redistributable needed. Spaceprint works offline and never uploads anything.
